@@ -758,10 +758,19 @@ p {
 }
 
 .map-pin::after {
-    /* larger touch target */
+    /* larger touch target, extended on the label side only so that
+       neighbouring pins (Bordeaux / Lacanau) stay clickable */
     content: "";
     position: absolute;
-    inset: -8px;
+    inset: -8px -2px -8px 0;
+}
+
+.map-pin.left::after {
+    inset: -8px 0 -8px -2px;
+}
+
+.map-pin[data-city="bordeaux"] {
+    z-index: 2;
 }
 
 .map-pin:hover,
@@ -848,7 +857,7 @@ p {
     display: flex;
     flex-direction: column;
     gap: .75rem;
-    max-height: 16rem;
+    max-height: 26rem;
     overflow-y: auto;
 }
 
