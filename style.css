@@ -425,9 +425,13 @@ p {
     list-style: none;
     padding: 0;
     margin: 2rem 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-    gap: 1.25rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 1.75rem;
+}
+
+.languages li {
+    white-space: nowrap;
 }
 
 .lang-name {
@@ -444,21 +448,21 @@ p {
     display: block;
     position: relative;
     margin-top: .4rem;
-    width: 9rem;
+    width: 7.5rem;
     height: 5px;
-    background: repeating-linear-gradient(90deg, var(--blue-light) 0 1.4rem, transparent 1.4rem 1.8rem);
+    background: repeating-linear-gradient(90deg, var(--blue-light) 0 1.15rem, transparent 1.15rem 1.5rem);
 }
 
 .bars::before {
     content: "";
     position: absolute;
     inset: 0 auto 0 0;
-    background: repeating-linear-gradient(90deg, var(--blue) 0 1.4rem, transparent 1.4rem 1.8rem);
+    background: repeating-linear-gradient(90deg, var(--blue) 0 1.15rem, transparent 1.15rem 1.5rem);
 }
 
-.bars.b5::before { width: 9rem; }
-.bars.b4::before { width: 7.2rem; }
-.bars.b2::before { width: 3.6rem; }
+.bars.b5::before { width: 7.5rem; }
+.bars.b4::before { width: 6rem; }
+.bars.b2::before { width: 3rem; }
 
 /* Cards */
 .card-grid {
